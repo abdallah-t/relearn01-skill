@@ -121,12 +121,12 @@ All 207 projects from the [01-edu/public](https://github.com/01-edu/public) repo
 - **Blockchain**: nft-marketplace, payment-channel, decentralized-finance, and more
 - **Gaming**: bomberman-dom, make-your-game, multiplayer-fps, and more
 
-If a project is not found in the local `audit-questions/` directory, the skill will automatically fetch it from GitHub.
+The skill fetches audit questions from the upstream 01-edu/public repo on GitHub as the primary source (so you always get the latest version), and falls back to the local `audit-questions/` directory if the network fetch fails.
 
 ## Requirements
 
 - [Claude Code](https://claude.com/claude-code) CLI installed and configured
-- Internet access (only needed as fallback for projects not in the `audit-questions/` directory)
+- Internet access (audit questions are fetched from GitHub as the primary source; the local `audit-questions/` directory is used as an offline fallback)
 - Your project code in the current working directory
 
 ## Language Support

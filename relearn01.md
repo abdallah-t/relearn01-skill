@@ -87,17 +87,18 @@ Which language do you want the reflection questions in?
 
 ### Step 3: Get Audit Questions
 
-Once the project name is confirmed, read the audit questions from the `audit-questions/` directory (located next to this skill file, or in the project root). The files are named `{project-name}.md` — for nested projects (e.g., `ascii-art/color`), the file is named with `--` as separator: `ascii-art--color.md`.
-
-To find the right file, read: `audit-questions/{project-name}.md` (replacing `/` with `--` for nested projects).
-
-**If the file is not found in the `audit-questions/` directory**, fall back to fetching from GitHub:
+Once the project name is confirmed, fetch the audit questions from GitHub as the primary source — the upstream repo may have updates that the local copy does not:
 
 ```bash
-curl -s "https://raw.githubusercontent.com/01-edu/public/master/subjects/{confirmed-project-name}/audit/README.md"
+curl -fsSL "https://raw.githubusercontent.com/01-edu/public/master/subjects/{confirmed-project-name}/audit/README.md"
 ```
 
-If the fetch also fails, try common variations:
+For nested projects (e.g., `ascii-art/color`), the URL keeps the slash:
+`https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/color/audit/README.md`.
+
+**If the GitHub fetch fails** (no network, 404, empty response), fall back to the local `audit-questions/` directory next to this skill file. The files are named `{project-name}.md` — for nested projects, the file uses `--` as separator: `ascii-art--color.md`. So read `audit-questions/{project-name}.md`, replacing `/` with `--` for nested projects.
+
+If both sources fail, try common variations:
 - Replace underscores with hyphens and vice versa
 - Try without a trailing variant suffix
 - Ask the student for the exact project path as a last resort
@@ -229,7 +230,7 @@ Read the student's project code again thoroughly. You need fresh context to eval
 
 ### Step 4: Get Audit Questions Again
 
-Look up the audit questions again from the `audit-questions/` directory (or fetch from GitHub as fallback) to cross-reference what the student will face in the actual audit.
+Look up the audit questions again — fetching from GitHub first (primary source) and falling back to the local `audit-questions/` directory only if the fetch fails — to cross-reference what the student will face in the actual audit. Use the same URL and fallback rules as Phase 1, Step 3.
 
 ### Step 5: Evaluate Each Answer
 
@@ -297,7 +298,13 @@ After evaluating all individual answers, provide a comprehensive summary:
 
 ---
 
-## Audit Questions Directory
+## Audit Questions Source
 
-All 207 audit question files from the 01-edu/public repository are stored in the `audit-questions/` directory alongside this skill file. Each file is named `{project-name}.md` (nested projects use `--` as separator, e.g., `ascii-art--color.md`). Read the appropriate file to get the audit questions for the student's project.
+Audit questions are fetched from the upstream 01-edu/public repository on GitHub as the primary source, so the student always gets the latest version. The URL pattern is:
+
+```text
+https://raw.githubusercontent.com/01-edu/public/master/subjects/{project-name}/audit/README.md
+```
+
+If the GitHub fetch fails (offline, 404, etc.), fall back to the local mirror in the `audit-questions/` directory next to this skill file. All 207 audit question files from the 01-edu/public repository are stored there as a snapshot. Each file is named `{project-name}.md` (nested projects use `--` as separator, e.g., `ascii-art--color.md`).
 
